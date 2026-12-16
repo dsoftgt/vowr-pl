@@ -1,0 +1,16 @@
+:root{
+--shadow-xs:0 1px 2px rgba(0,0,0,.05);
+--shadow-sm:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+--shadow-md:0 6px 20px -6px rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.04);
+--shadow-lg:0 24px 48px -16px rgba(0,0,0,.18);
+--shadow-echo:4px 4px 0 var(--brand-echo); /* offset echo, from the mark */
+--focus-ring:0 0 0 3px var(--brand-echo);
+--border-width:1px;
+--ease-out:cubic-bezier(.22,.8,.3,1); /* @kind other */
+--ease-in-out:cubic-bezier(.65,0,.35,1); /* @kind other */
+--dur-fast:120ms; /* @kind other */
+--dur-base:200ms; /* @kind other */
+--dur-slow:360ms; /* @kind other */
+--scrim:rgba(0,0,0,.4);
+--blur-glass:12px;
+}

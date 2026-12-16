@@ -1,0 +1,53 @@
+:root{
+/* Brand — from colores.pdf (exact values) */
+--vowr-teal-200:#95DDE0;
+--vowr-teal-500:#13B3BA;
+--vowr-teal-700:#098388;
+--vowr-black:#000000;
+--vowr-gray-100:#EEEEEE;
+--vowr-gray-200:#E4E4E4;
+/* Extended ramp (derived — tints/shades of the brand teal and neutrals) */
+--vowr-teal-50:#EFF9FA;
+--vowr-teal-100:#D6F1F2;
+--vowr-teal-900:#05595C;
+--vowr-white:#FFFFFF;
+--vowr-gray-50:#F7F7F7;
+--vowr-gray-300:#CFCFCF;
+--vowr-gray-500:#8A8A8A;
+--vowr-gray-600:#6B6B6B;
+--vowr-gray-800:#2B2B2B;
+/* Semantic status (derived, kept muted to sit next to teal) */
+--vowr-green-500:#2E9E6A;--vowr-green-50:#E9F6EF;
+--vowr-amber-500:#C98A1B;--vowr-amber-50:#FBF3E3;
+--vowr-red-500:#D14B4B;--vowr-red-50:#FBEBEB;
+
+/* Semantic aliases */
+--brand:var(--vowr-teal-500);
+--brand-strong:var(--vowr-teal-700);
+--brand-soft:var(--vowr-teal-200);
+--brand-echo:rgba(19,179,186,.45); /* the 45% teal echo layer in the V mark */
+--brand-tint:var(--vowr-teal-50);
+
+--text-strong:var(--vowr-black);
+--text-body:var(--vowr-gray-800);
+--text-muted:var(--vowr-gray-600);
+--text-subtle:var(--vowr-gray-500);
+--text-on-brand:var(--vowr-white);
+--text-link:var(--vowr-teal-700);
+
+--surface-page:var(--vowr-white);
+--surface-sunken:var(--vowr-gray-50);
+--surface-card:var(--vowr-white);
+--surface-muted:var(--vowr-gray-100);
+--surface-inverse:var(--vowr-black);
+
+--border-subtle:var(--vowr-gray-100);
+--border-default:var(--vowr-gray-200);
+--border-strong:var(--vowr-gray-300);
+--border-focus:var(--vowr-teal-500);
+
+--status-confirmed:var(--vowr-green-500);--status-confirmed-bg:var(--vowr-green-50);
+--status-pending:var(--vowr-amber-500);--status-pending-bg:var(--vowr-amber-50);
+--status-declined:var(--vowr-red-500);--status-declined-bg:var(--vowr-red-50);
+--status-info:var(--vowr-teal-700);--status-info-bg:var(--vowr-teal-50);
+}

@@ -1,0 +1,5 @@
+html{-webkit-font-smoothing:antialiased}
+body{margin:0;font:var(--type-body);color:var(--text-body);background:var(--surface-page)}
+a{color:var(--text-link);text-decoration:none}
+a:hover{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+::selection{background:var(--brand-soft);color:var(--text-strong)}

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowr · planer ślubny z AI</title>
+<link rel="icon" href="ds/assets/vowr-mark.svg" type="image/svg+xml">
+<meta name="description" content="Vowr: planer ślubny z AI i marketplace sprawdzonych dostawców. Darmowa strona ślubna z RSVP, agenci AI i wspólny budżet. Warszawa i Kraków.">
+<link rel="stylesheet" href="ds/styles.css">
+<style>
+:root,:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--body:#2b2b2b;--muted:#6b6b6b;--sunk:#f7f7f7;--card:#fff;--line:#e4e4e4;--tint:#eff9fa;--teal:#13b3ba;--teal7:#098388;--deep:#098388;--echo:rgba(19,179,186,.45)}
+html,body{background:#fff!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.55 var(--font-sans,Inter,system-ui,sans-serif);overflow-x:clip}
+h1,h2,h3{color:var(--ink);font-weight:300;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.08}
+h3{font-weight:500;font-size:20px;letter-spacing:0;line-height:1.3}
+p{margin:0}
+a{color:var(--teal7)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;font:500 16px/1 inherit;font-family:inherit;cursor:pointer;text-decoration:none;transition:background .2s,transform .12s}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,button:focus-visible{outline:none;box-shadow:0 0 0 3px var(--echo)}
+.pri{background:var(--teal);color:#fff}.pri:hover{background:#098388;color:#fff;text-decoration:none}
+.dark{background:var(--ink);color:var(--bg)}.dark:hover{background:#2b2b2b;color:#fff;text-decoration:none}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.ghost:hover{background:var(--sunk);text-decoration:none;color:var(--ink)}
+.lede{font-size:18px;line-height:1.6;color:var(--muted);max-width:62ch}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--tint);color:var(--teal7);font-size:14px;font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px}
+.echo{border:1px solid var(--ink);box-shadow:6px 6px 0 var(--echo)}
+.note{font-size:13px;color:var(--muted)}
+section{padding:96px 0}
+.head{display:grid;gap:16px;margin-bottom:48px;max-width:760px}
+i[class^=icon-]{font-size:20px;line-height:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:32px;height:72px}
+.logo{display:flex;align-items:center;height:40px}.logo img{height:38px;width:auto}
+.top nav{display:flex;gap:28px;flex:1}
+.top nav a{color:var(--ink);font-size:15px;text-decoration:none}.top nav a:hover{color:var(--teal7)}
+.top .act{display:flex;gap:12px;align-items:center}
+.login{color:var(--ink);font-size:15px;text-decoration:none}
+.logo .lw{display:none}
+@media(max-width:960px){.top nav,.login{display:none}.top .wrap{justify-content:space-between}}
+</style>
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#start" aria-label="Vowr"><img class="lb" src="ds/assets/vowr-logo.svg" alt="vowr."><img class="lw" src="ds/assets/vowr-logo-white.svg" alt="vowr."></a>
+  <nav aria-label="Główna"><a href="#agenci">Planer AI</a><a href="#dostawcy">Dostawcy</a><a href="#strona">Strona ślubna</a><a href="#cennik">Cennik</a><a href="#dla-dostawcow">Dla dostawców</a></nav>
+  <div class="act"><a class="login" href="#start">Zaloguj się</a><a class="btn pri" href="#start">Zacznij za darmo</a></div>
+ </div>
+</header>
+
+<style>
+.hero{padding:56px 0 72px;background:linear-gradient(180deg,var(--tint),var(--bg) 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,4.9vw,64px);line-height:1.05;letter-spacing:-.035em;margin:20px 0 20px}
+.ask{margin-top:32px;padding:20px;display:grid;gap:14px}
+.ask label{font-weight:500;color:var(--ink);font-size:15px;display:flex;gap:8px;align-items:center}
+.ask label i{color:var(--teal)}
+.ask .row{display:flex;gap:10px}
+.ask input{flex:1;height:52px;border-radius:999px;border:1px solid var(--line);background:var(--sunk);padding:0 20px;font:16px inherit;font-family:inherit;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:14px inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip:hover,.chip[aria-pressed=true]{border-color:var(--teal);color:var(--teal7);background:var(--tint)}
+.res{display:none;gap:10px}
+.res.on{display:grid}
+.res .bub{display:flex;gap:10px;align-items:flex-start;background:var(--tint);color:var(--teal7);border-radius:16px;padding:12px 14px;font-size:15px}
+.res .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.mini img{width:100%;height:72px;object-fit:cover;display:block}
+.mini div{padding:8px 10px;font-size:13px;line-height:1.35}.mini b{display:block;color:var(--ink);font-weight:500}
+.hfoot{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:14px;color:var(--muted)}
+.hfoot span{display:inline-flex;gap:6px;align-items:center}.hfoot i{color:var(--teal);font-size:16px}
+.pic{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:visible}
+.pic>img{width:100%;height:100%;object-fit:cover;border-radius:28px;display:block}
+.float{position:absolute;background:var(--card);border-radius:20px;padding:16px 18px;display:grid;gap:10px;width:min(300px,80%)}
+.f1{left:-36px;bottom:56px}
+.f2{right:-18px;top:28px;width:auto;grid-auto-flow:column;align-items:center;border:1px solid var(--line);border-radius:999px;padding:10px 18px 10px 10px;box-shadow:var(--shadow-md)}
+.f1 small{font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--teal7)}
+.f1 .it{display:flex;gap:12px;align-items:center}
+.ic{width:40px;height:40px;border-radius:999px;background:var(--tint);color:var(--teal7);display:grid;place-items:center;flex:none}
+.f1 b,.f2 b{color:var(--ink);font-weight:500;display:block}
+.f1 .btns{display:flex;gap:8px}.f1 .btn{min-height:38px;font-size:14px;padding:0 16px;flex:1}
+@media(max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.pic{aspect-ratio:4/4.2;margin:0 8px}.f1{left:-8px}.res .list{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.ask .row{flex-direction:column}.ask .btn{width:100%}}
+</style>
+<section class="hero" id="start">
+ <div class="wrap">
+  <div>
+   <span class="tag"><i class="icon-sparkles"></i>Planer ślubny z AI + sprawdzeni dostawcy</span>
+   <h1>Wasz ślub w jednym planie. Resztą zajmie się AI.</h1>
+   <p class="lede">Vowr łączy wedding plannera z AI i marketplace dostawców. Agenci szukają sal i fotografów, porównują oferty, zbierają RSVP i pilnują budżetu. Wy tylko zatwierdzacie.</p>
+   <form class="card ask" id="ask" autocomplete="off">
+    <label for="q"><i class="icon-message-circle"></i>Napiszcie, czego szukacie</label>
+    <div class="row"><input id="q" name="q" placeholder="Fotograf w Krakowie na 14 sierpnia 2027, do 8 000 zł"><button class="btn dark" type="submit">Zapytaj agenta</button></div>
+    <div class="chips" id="cats"></div>
+    <div class="res" id="res" aria-live="polite"></div>
+   </form>
+   <div class="hfoot"><span><i class="icon-check"></i>Strona ślubna 0 zł</span><span><i class="icon-check"></i>Planner 399 zł jednorazowo</span><span><i class="icon-check"></i>Każda płatność za waszą zgodą</span></div>
+  </div>
+  <div class="pic">
+   <img src="img/playa.webp" alt="Para młoda przytulona na plaży o zachodzie słońca">
+   <div class="float f2"><span class="ic"><i class="icon-users"></i></span><span><b>86 / 100</b><span class="note">potwierdzeń RSVP</span></span></div>
+   <div class="float f1 echo">
+    <small>CZEKA NA WASZĄ ZGODĘ</small>
+    <div class="it"><span class="ic"><i class="icon-scale"></i></span><span><b>3 oferty fotografów</b><span class="note">Agent ofert poleca Studio Lumen</span></span></div>
+    <div class="btns"><a class="btn dark" href="#agenci">Zobacz</a><a class="btn ghost" href="#agenci">Później</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.proof{padding:0 0 24px}
+.proof .wrap>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proof .s{padding:28px 24px;display:grid;gap:4px}
+.proof .s+.s{border-left:1px solid var(--line)}
+.proof b{font-weight:300;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;color:var(--ink);line-height:1.1}
+.proof span{font-size:14px;color:var(--muted)}
+@media(max-width:800px){.proof .wrap>div{grid-template-columns:repeat(2,minmax(0,1fr))}.proof .s:nth-child(3){border-left:0}.proof .s:nth-child(n+3){border-top:1px solid var(--line)}}
+</style>
+<div class="proof"><div class="wrap"><div>
+ <div class="s"><b>133 000</b><span>ślubów rocznie w Polsce (GUS, 2025)</span></div>
+ <div class="s"><b>~81 000 zł</b><span>średni koszt wesela na 100 gości</span></div>
+ <div class="s"><b>79%</b><span>tego budżetu zarezerwujecie w Vowr</span></div>
+ <div class="s"><b>1 plan</b><span>zamiast telefonów, czatów i trzech arkuszy</span></div>
+</div><p class="note" style="padding-top:10px">Źródła: GUS 2025; Priceless Moments Studio, koszty wesel 2025.</p></div></div>
+
+<style>
+.how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:s}
+.how li{padding:32px;display:grid;gap:14px;align-content:start}
+.how li .ic{width:52px;height:52px}.how li .ic i{font-size:24px}
+.how .pr{font-weight:500;color:var(--teal7);font-size:15px}
+.bar{height:6px;border-radius:6px;background:var(--sunk);overflow:hidden}.bar span{display:block;height:100%;background:var(--teal)}
+@media(max-width:860px){.how ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="how" id="jak">
+ <div class="wrap">
+  <div class="head"><h2>Trzy warstwy, jeden plan</h2><p class="lede">Zaczynacie za darmo od strony ślubnej. Kiedy przyjdzie czas na rezerwacje, dostawców i całą logistykę biorą na siebie agenci.</p></div>
+  <ol>
+   <li class="card"><span class="ic"><i class="icon-globe"></i></span><h3>Strona ślubna z RSVP</h3><p>Szczegóły, odliczanie i potwierdzenia online. Każda odpowiedź gościa trafia do jednego panelu.</p><span class="pr">0 zł · gotowa w 5 minut</span><div class="bar"><span style="width:33%"></span></div></li>
+   <li class="card"><span class="ic"><i class="icon-store"></i></span><h3>Marketplace dostawców</h3><p>Sprawdzone sale, fotografowie, muzyka i dekoracje, filtrowane po dacie, mieście i budżecie. Rezerwacja w Vowr.</p><span class="pr">Ceny i wolne terminy od razu</span><div class="bar"><span style="width:66%"></span></div></li>
+   <li class="card echo"><span class="ic"><i class="icon-sparkles"></i></span><h3>Agenci AI</h3><p>Robią powtarzalną pracę od początku do końca: szukają, pytają o wyceny, przypominają gościom, pilnują zaliczek.</p><span class="pr">Vowr Planner · 399 zł jednorazowo</span><div class="bar"><span style="width:100%"></span></div></li>
+  </ol>
+ </div>
+</section>
+
+<style>
+.ag{background:#098388;color:#e7f7f8}
+.ag h2,.ag h3{color:#fff}.ag .lede{color:#cdeef0}
+.ag .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.tabs{display:grid;gap:10px}
+.tab{all:unset;cursor:pointer;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:center;padding:18px 20px;border-radius:20px;border:1px solid rgba(255,255,255,.22);color:#e7f7f8;transition:background .2s}
+.tab .ic{background:rgba(255,255,255,.12);color:#fff;width:48px;height:48px}
+.tab b{display:block;color:#fff;font-weight:500;font-size:18px}
+.tab span{font-size:14px;color:#bfe7ea}
+.tab[aria-selected=true]{background:#fff;color:#2b2b2b;border-color:#fff}
+.tab[aria-selected=true] b{color:#000}.tab[aria-selected=true] span{color:#6b6b6b}.tab[aria-selected=true] .ic{background:#eff9fa;color:#098388}
+.tab:focus-visible{box-shadow:0 0 0 3px rgba(149,221,224,.8)}
+.panel{background:#fff;color:#2b2b2b;border-radius:28px;padding:28px;box-shadow:10px 10px 0 rgba(149,221,224,.55);display:grid;gap:18px;min-height:460px;align-content:start}
+.panel h3{color:#000;font-size:24px;font-weight:300}
+.panel .who{display:flex;gap:10px;align-items:center;color:#098388;font-weight:500;font-size:14px}
+.panel .step{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid #eee;font-size:15px}
+.panel .step i{color:#13b3ba}
+.st{font-size:12px;font-weight:500;padding:5px 10px;border-radius:999px;background:#eff9fa;color:#098388;white-space:nowrap}
+.st.k{background:#000;color:#fff}.st.g{background:#eee;color:#000}
+.panel .say{background:#eff9fa;border-radius:16px;padding:14px 16px;color:#098388;font-size:15px;display:flex;gap:10px}
+.ag .grant{margin-top:24px;display:flex;gap:10px;align-items:center;font-size:15px;color:#cdeef0}
+@media(max-width:900px){.ag .grid{grid-template-columns:minmax(0,1fr)}.panel{min-height:0}}
+</style>
+<section class="ag" id="agenci">
+ <div class="wrap">
+  <div class="head"><h2>Czterech agentów. Decyzje zostają przy was.</h2><p class="lede">Każdy agent prowadzi jedno zadanie od początku do końca i prosi was tylko o zgodę. Żadna rezerwacja ani płatność nie dzieje się bez waszego „tak”.</p></div>
+  <div class="grid">
+   <div class="tabs" role="tablist" id="tabs"></div>
+   <div class="panel" role="tabpanel" id="panel" tabindex="0"></div>
+  </div>
+  <p class="grant"><i class="icon-shield-check"></i>Pieniądze i rezerwacje zawsze zatwierdza para.</p>
+ </div>
+</section>
+
+<style>
+.mk .top2{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:40px}
+.cat{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:20px;padding:20px 16px;display:grid;gap:12px;justify-items:start;background:var(--card);color:var(--ink);font-weight:500;transition:transform .2s,box-shadow .2s}
+.cat:hover,.cat[aria-pressed=true]{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--teal)}
+.cat:focus-visible{box-shadow:0 0 0 3px var(--echo)}
+.cat .ic{width:44px;height:44px}
+.cat small{font-weight:400;color:var(--muted);font-size:13px}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 20px;scrollbar-width:thin}
+.v{flex:0 0 min(300px,80%);scroll-snap-align:start;overflow:hidden;display:grid}
+.v .im{position:relative;height:190px}.v .im img{width:100%;height:100%;object-fit:cover;display:block}
+.v .free{position:absolute;left:12px;top:12px;background:#fff;color:#098388;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:500}
+.v .b{padding:18px;display:grid;gap:6px}
+.v .n{display:flex;gap:6px;align-items:center;color:var(--ink);font-weight:500;font-size:17px}.v .n i{color:var(--teal);font-size:18px}
+.v .m{font-size:14px;color:var(--muted)}
+.v .r{display:flex;justify-content:space-between;font-size:14px;font-weight:500;color:var(--ink);margin-top:4px}.v .r span:last-child{color:var(--teal7)}
+.v .btn{margin-top:10px;min-height:42px;font-size:15px}
+.nav2{display:flex;gap:8px}
+.nav2 button{width:48px;height:48px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+@media(max-width:960px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="mk" id="dostawcy">
+ <div class="wrap">
+  <div class="top2"><div class="head" style="margin:0"><h2>Sprawdzeni dostawcy z wolnym terminem na wasz dzień</h2><p class="lede">Widzicie dostępność i ceny „od”, zanim zadzwonicie. Ofertę, umowę i zaliczkę załatwicie w Vowr.</p></div><div class="nav2"><button type="button" id="prev" aria-label="Poprzedni"><i class="icon-chevron-left"></i></button><button type="button" id="next" aria-label="Następny"><i class="icon-chevron-right"></i></button></div></div>
+  <div class="cats" id="catgrid"></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Dostawcy"></div>
+  <p class="note">Profile przykładowe. Start w Warszawie i Krakowie; sale dołączają od drugiego półrocza.</p>
+ </div>
+</section>
+
+<style>
+.vs{background:var(--sunk)}
+.vs .t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.vs .col{padding:32px;display:grid;gap:4px;align-content:start}
+.vs .col h3{margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.vs .it{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+.vs .no i{color:var(--muted)}.vs .yes i{color:var(--teal)}
+.vs .yes{background:var(--card)}
+@media(max-width:800px){.vs .t{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="vs">
+ <div class="wrap">
+  <div class="head"><h2>Rok planowania, bez roku telefonów</h2><p class="lede">Typowa para w Polsce ma 30 i 32 lata i planuje ślub po pracy. Tak wygląda różnica.</p></div>
+  <div class="t">
+   <div class="card col no"><h3>Bez Vowr</h3><div class="it"><i class="icon-phone"></i><span>Kilkanaście telefonów do sal i listy oczekujących</span></div><div class="it"><i class="icon-sheet"></i><span>Dwie listy gości, osobno u każdej mamy</span></div><div class="it"><i class="icon-calendar-x"></i><span>Termin zaliczki ucieka, fotograf już zajęty</span></div><div class="it"><i class="icon-message-square"></i><span>Rozmowy o pieniądzach w ostatniej chwili</span></div></div>
+   <div class="card col yes echo"><h3>Z Vowr</h3><div class="it"><i class="icon-sparkles"></i><span>Zwiadowca podaje tylko wolnych dostawców na waszą datę</span></div><div class="it"><i class="icon-users"></i><span>Jedna wspólna lista gości dla obu rodzin</span></div><div class="it"><i class="icon-bell"></i><span>Agent budżetu przypomina o zaliczkach z wyprzedzeniem</span></div><div class="it"><i class="icon-wallet"></i><span>Każdy widzi swoją część budżetu od pierwszego dnia</span></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.fam .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.fam .ph{border-radius:28px;overflow:hidden;aspect-ratio:4/3.4}.fam .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.roles{display:grid;gap:10px;margin:28px 0}
+.role{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:14px 18px}
+.role b{color:var(--ink);font-weight:500;display:block}
+.budget{padding:22px 24px;display:grid;gap:14px}
+.budget .row{display:grid;gap:6px}
+.budget .row div{display:flex;justify-content:space-between;font-size:15px;color:var(--ink)}
+.budget .row div span:last-child{font-weight:500}
+@media(max-width:900px){.fam .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="fam" id="rodzina">
+ <div class="wrap">
+  <div class="ph"><img src="img/cortejo.webp" alt="Para młoda ze świadkami i przyjaciółmi świętuje w ogrodzie" loading="lazy"></div>
+  <div>
+   <div class="head" style="margin:0"><h2>Jeden plan dla dwóch rodzin</h2><p class="lede">W Polsce rodzice często finansują salę, suknię albo podróż poślubną. W Vowr każdy ma swoją rolę, a budżet jest jawny od początku.</p></div>
+   <div class="roles">
+    <div class="card role"><span class="ic"><i class="icon-heart"></i></span><span><b>Para</b>prowadzi plan i zatwierdza każdą rezerwację</span></div>
+    <div class="card role"><span class="ic"><i class="icon-home"></i></span><span><b>Rodzice</b>finansują wybrane części i widzą swój udział</span></div>
+    <div class="card role"><span class="ic"><i class="icon-list-checks"></i></span><span><b>Świadkowie</b>dostają zadania i pilnują odpowiedzi gości</span></div>
+   </div>
+   <div class="card budget echo" id="budget"></div>
+   <p class="note" style="margin-top:10px">Kwoty przykładowe.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.site{background:var(--sunk)}
+.site .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:56px;align-items:center}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:32px 0}
+.feat div{display:grid;gap:6px}.feat i{color:var(--teal);font-size:22px}.feat b{color:var(--ink);font-weight:500}
+.phone{width:min(340px,100%);margin:0 auto;border:12px solid #000;border-radius:52px;overflow:hidden;background:#fff;color:#2b2b2b;box-shadow:var(--shadow-lg)}
+.phone img{width:100%;height:260px;object-fit:cover;display:block}
+.inv{padding:26px 22px 30px;display:grid;gap:12px;justify-items:center;text-align:center}
+.inv small{font-size:11px;letter-spacing:.14em;color:#6b6b6b}
+.inv .nm{font-family:var(--font-invite,"Cormorant Garamond",serif);font-size:46px;line-height:1;color:#000}
+.inv .nm em{color:#13b3ba}
+.cd{display:flex;gap:22px}.cd div{display:grid}.cd b{font-weight:300;font-size:30px;color:#000}.cd span{font-size:11px;color:#6b6b6b}
+@media(max-width:900px){.site .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="site" id="strona">
+ <div class="wrap">
+  <div>
+   <span class="tag">0 zł · bez karty</span>
+   <div class="head" style="margin:18px 0 0"><h2>Strona ślubna z RSVP, gotowa w 5 minut</h2><p class="lede">Każda strona trafia do około stu gości. Wszyscy odpowiadają online, a wy widzicie każdą odpowiedź w jednym panelu.</p></div>
+   <div class="feat">
+    <div><i class="icon-calendar-heart"></i><b>Szczegóły i odliczanie</b><span>Ceremonia, przyjęcie, dojazd, nocleg.</span></div>
+    <div><i class="icon-mail-check"></i><b>RSVP i wybór menu</b><span>Przypomnienia wysyła Agent gości.</span></div>
+    <div><i class="icon-layout-dashboard"></i><b>Panel odpowiedzi</b><span>Tak, nie, bez odpowiedzi, nieotwarte.</span></div>
+    <div><i class="icon-users"></i><b>Dla obu rodzin</b><span>Mama Oli i mama Kuby na jednej liście.</span></div>
+   </div>
+   <a class="btn pri" href="#koniec">Stwórzcie stronę za darmo</a>
+  </div>
+  <div class="phone" aria-label="Podgląd strony ślubnej">
+   <img src="img/velas.webp" alt="" loading="lazy">
+   <div class="inv"><small>BIERZEMY ŚLUB</small><div class="nm">Ola <em>&amp;</em> Kuba</div><span style="font-size:14px;color:#6b6b6b">14 sierpnia 2027 · Kraków</span><div class="cd" id="cd"></div><span class="btn pri" style="min-height:42px;font-size:14px">Potwierdź obecność</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.price .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.plan{padding:32px;display:grid;gap:16px;align-content:start}
+.plan .who{font-size:14px;font-weight:500;color:var(--teal7)}
+.plan .amt{font-size:56px;font-weight:300;letter-spacing:-.03em;color:var(--ink);line-height:1}
+.plan .amt small{font-size:16px;color:var(--muted);letter-spacing:0;margin-left:6px}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.plan li{display:flex;gap:10px;font-size:15px}.plan li i{color:var(--teal);font-size:18px;margin-top:2px}
+.plan .btn{margin-top:8px}
+@media(max-width:900px){.price .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="price" id="cennik">
+ <div class="wrap">
+  <div class="head"><h2>Proste ceny, bez abonamentu</h2><p class="lede">Płacicie raz, za cały ślub. Dostawcy płacą tylko wtedy, gdy wygrają klienta.</p></div>
+  <div class="g">
+   <div class="card plan"><span class="who">Dla par</span><h3>Strona ślubna</h3><div class="amt">0 zł</div><ul><li><i class="icon-check"></i>Strona z odliczaniem i RSVP</li><li><i class="icon-check"></i>Panel gości</li><li><i class="icon-check"></i>Przeglądanie dostawców</li></ul><a class="btn ghost" href="#koniec">Zacznij za darmo</a></div>
+   <div class="card plan echo"><span class="who">Dla par</span><h3>Vowr Planner</h3><div class="amt">399 zł<small>jednorazowo</small></div><ul><li><i class="icon-check"></i>Czterech agentów AI</li><li><i class="icon-check"></i>Role dla rodziny i świadków</li><li><i class="icon-check"></i>Budżet, zaliczki i przypomnienia</li><li><i class="icon-check"></i>Porównywanie ofert i umowy w Vowr</li></ul><a class="btn pri" href="#koniec">Wybieram Planner</a></div>
+   <div class="card plan"><span class="who">Dla dostawców</span><h3>Prowizja za wynik</h3><div class="amt">5%</div><ul><li><i class="icon-check"></i>Zero opłat za profil i zapytania</li><li><i class="icon-check"></i>Pary z datą, miastem i budżetem</li><li><i class="icon-check"></i>Prowizja dopiero przy zaliczce</li></ul><a class="btn ghost" href="#dla-dostawcow">Dołącz jako dostawca</a></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.why{position:relative;color:#fff;padding:0}
+.why .bg{position:relative;min-height:560px;display:grid;align-items:end}
+.why img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.why .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,27,.05) 20%,rgba(14,26,27,.85))}
+.why .wrap{position:relative;z-index:1;padding-top:96px;padding-bottom:80px;display:grid;gap:18px;width:100%}
+.why q{font-family:var(--font-invite,"Cormorant Garamond",serif);font-size:clamp(40px,5.4vw,72px);line-height:1.02;quotes:none;max-width:16ch}
+.why p{max-width:60ch;color:#e3f1f2;font-size:18px}
+</style>
+<section class="why">
+ <div class="bg"><img src="img/velas.webp" alt="Para przytulona na dachu, wokół zapalone świece, w tle miasto o zmierzchu" loading="lazy">
+  <div class="wrap"><q>Wesele to jeden dzień. Małżeństwo to całe życie.</q><p>Dlatego chcemy, żeby logistyka zabierała wam jak najmniej czasu. W Vowr znajdziecie też darmowe materiały przedmałżeńskie, które pomagają rozmawiać o tym, co najważniejsze.</p></div>
+ </div>
+</section>
+
+<style>
+.vend{background:#000;color:#d6d6d6}
+.vend h2{color:#fff}.vend .lede{color:#b8b8b8}
+.vend .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:40px 0}
+.vend .s{border-radius:20px;background:#141414;padding:28px;display:grid;gap:10px}
+.vend .s b{color:#fff;font-weight:500;font-size:19px}
+.vend .n{width:40px;height:40px;border-radius:999px;background:#13b3ba;color:#fff;display:grid;place-items:center;font-weight:600}
+@media(max-width:860px){.vend .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="vend" id="dla-dostawcow">
+ <div class="wrap">
+  <div class="head"><span class="tag" style="background:#13b3ba;color:#fff;width:max-content">Dla dostawców</span><h2>Zero opłat, dopóki nie wygrasz klienta</h2><p class="lede">Fotografowie, zespoły, DJ-e i dekoratorzy z Warszawy i Krakowa. Płacisz 5% tylko od rezerwacji potwierdzonej w Vowr, przy zaliczce.</p></div>
+  <div class="g">
+   <div class="s"><span class="n">1</span><b>Profil w 7 dni</b><span>Portfolio, ceny i kalendarz. Pomagamy przy uruchomieniu.</span></div>
+   <div class="s"><span class="n">2</span><b>Dopasowane pary</b><span>Zapytania z datą, miastem i budżetem, bez pustych leadów.</span></div>
+   <div class="s"><span class="n">3</span><b>Zaliczka w Vowr</b><span>Umowa i płatność w jednym miejscu. Para nie znika na czacie.</span></div>
+  </div>
+  <a class="btn pri" href="#koniec">Umów 20 minut rozmowy</a>
+ </div>
+</section>
+
+<style>
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:22px 0;display:flex;justify-content:space-between;gap:16px;color:var(--ink);font-size:18px;font-weight:500;border-radius:8px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:300;font-size:26px;line-height:1;color:var(--teal7)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 22px;color:var(--muted);max-width:62ch}
+@media(max-width:900px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="faq" id="faq">
+ <div class="wrap">
+  <div class="head"><h2>Najczęstsze pytania</h2><p class="lede">Nie ma tu odpowiedzi? Napiszcie do nas, odpowiadamy w ciągu dnia roboczego.</p></div>
+  <div id="faqs"></div>
+ </div>
+</section>
+
+<style>
+.end{background:var(--tint)}
+.end .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.end form{display:grid;gap:12px;padding:28px}
+.end label{font-size:14px;font-weight:500;color:var(--ink)}
+.end input{height:52px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 16px;font:16px inherit;font-family:inherit;color:var(--ink)}
+.end .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.end .two div,.end .one{display:grid;gap:6px}
+.ok{display:none;padding:14px 16px;border-radius:12px;background:var(--card);color:var(--teal7);font-size:15px}
+.ok.on{display:block}
+@media(max-width:900px){.end .box{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.end .two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="end" id="koniec">
+ <div class="wrap box">
+  <div class="head" style="margin:0"><h2>Mniej logistyki. Więcej was.</h2><p class="lede">Załóżcie darmową stronę ślubną dziś. Agentów włączycie wtedy, kiedy będziecie gotowi.</p></div>
+  <form class="card echo" id="signup">
+   <div class="two"><div><label for="n1">Wasze imiona</label><input id="n1" name="n1" placeholder="Ola i Kuba"></div><div><label for="d1">Data ślubu</label><input id="d1" name="d1" type="date"></div></div>
+   <div class="one"><label for="e1">E-mail</label><input id="e1" name="e1" type="email" required placeholder="ola@przyklad.pl"></div>
+   <button class="btn pri" type="submit">Stwórzcie stronę za darmo</button>
+   <p class="ok" id="ok" role="status"></p>
+   <p class="note">Wersja demo: formularz jeszcze nie wysyła danych.</p>
+  </form>
+ </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:14px}
+footer .g{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{margin:0 0 12px;color:var(--ink);font-weight:500;font-size:15px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--teal7)}
+footer .b{margin-top:40px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:800px){footer .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<footer>
+ <div class="wrap">
+  <div class="g">
+   <div><a class="logo" href="#start"><img class="lb" src="ds/assets/vowr-logo.svg" alt="vowr."><img class="lw" src="ds/assets/vowr-logo-white.svg" alt="vowr."></a><p style="margin-top:12px;color:var(--muted);max-width:32ch">Planer ślubny z AI i marketplace dostawców. Warszawa i Kraków.</p></div>
+   <div><h4>Dla par</h4><ul><li><a href="#agenci">Planer AI</a></li><li><a href="#strona">Strona ślubna</a></li><li><a href="#dostawcy">Dostawcy</a></li><li><a href="#cennik">Cennik</a></li></ul></div>
+   <div><h4>Dla dostawców</h4><ul><li><a href="#dla-dostawcow">Dołącz do Vowr</a></li><li><a href="#cennik">Prowizja 5%</a></li></ul></div>
+   <div><h4>Vowr</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#start">Kontakt</a></li><li><a href="#start">Polityka prywatności</a></li></ul></div>
+  </div>
+  <div class="b"><span>© 2026 Vowr OÜ</span><span>All-in-one wedding planning platform</span></div>
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const IMG={playa:'img/playa.webp',velas:'img/velas.webp',cortejo:'img/cortejo.webp',fiesta:'img/fiesta.webp'};
+const CATS=[['camera','Fotograf','Reportaż i sesje'],['building-2','Sala','Od 2. półrocza'],['music','Muzyka','Zespoły i DJ-e'],['flower-2','Dekoracje','Kwiaty i styl'],['video','Wideo','Film ze ślubu'],['shirt','Stroje','Suknie i garnitury']];
+const V=[['Studio Lumen','Fotograf · Kraków','4,9','od 6 500 zł','velas','Fotograf'],['Kadr i Światło','Fotograf + wideo · Warszawa','4,8','od 7 900 zł','fiesta','Fotograf'],['Kwartet Arte','Muzyka · Kraków','5,0','od 5 900 zł','cortejo','Muzyka'],['Kwiaty Mili','Dekoracje · Kraków','4,9','od 3 200 zł','playa','Dekoracje'],['Noc i Dzień DJ','Muzyka · Warszawa','4,7','od 4 200 zł','fiesta','Muzyka'],['Film Słońca','Wideo · Kraków','4,8','od 5 400 zł','playa','Wideo']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let cat='';
+$('cats').innerHTML=CATS.slice(0,5).map(c=>`<button type="button" class="chip" data-c="${c[1]}" aria-pressed="false"><i class="icon-${c[0]}"></i>${c[1]}</button>`).join('');
+$('catgrid').innerHTML=CATS.map(c=>`<button type="button" class="cat" data-c="${c[1]}" aria-pressed="false"><span class="ic"><i class="icon-${c[0]}"></i></span>${c[1]}<small>${c[2]}</small></button>`).join('');
+const card=v=>`<article class="card v"><div class="im"><img src="${IMG[v[4]]}" alt="" loading="lazy"><span class="free">Wolny 14.08</span></div><div class="b"><span class="n">${v[0]}<i class="icon-badge-check"></i></span><span class="m">${v[1]}</span><div class="r"><span>★ ${v[2]}</span><span>${v[3]}</span></div><a class="btn ghost" href="#koniec">Poproś o ofertę</a></div></article>`;
+const drawRail=()=>{const l=cat?V.filter(v=>v[5]===cat):V;$('rail').innerHTML=(l.length?l:V).map(card).join('')};
+drawRail();
+for(const b of document.querySelectorAll('.cat'))b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';document.querySelectorAll('.cat').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',String(on));cat=on?b.dataset.c:'';drawRail()});
+const step=d=>{const r=$('rail');r.scrollBy({left:d*(r.firstElementChild?.offsetWidth+20||320),behavior:'smooth'})};
+$('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
+$('rail').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+for(const b of document.querySelectorAll('.chip'))b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',String(on));if(on)$('q').value=`${b.dataset.c} w Krakowie na 14 sierpnia 2027`});
+$('ask').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim()||$('q').placeholder;const k=(CATS.find(c=>q.toLowerCase().includes(c[1].toLowerCase().slice(0,5)))||CATS[0])[1];const l=V.filter(v=>v[5]===k);const pick=(l.length?l:V).concat(V).slice(0,3);
+$('res').innerHTML=`<div class="bub"><i class="icon-sparkles"></i><span>Zwiadowca dostawców: „${esc(q)}”. Znalazłem 3 wolne terminy. Poprosić o wyceny?</span></div><div class="list">${pick.map(v=>`<div class="mini"><img src="${IMG[v[4]]}" alt=""><div><b>${v[0]}</b>${v[3]}</div></div>`).join('')}</div><p class="note">Podgląd demo · profile przykładowe</p>`;$('res').classList.add('on')});
+const AG=[['search','Zwiadowca dostawców','Szuka wolnych terminów dla waszej daty, miasta i budżetu.','Zwiadowca dostawców',[['map-pin','Kraków, 14.08.2027, do 8 000 zł','Gotowe',''],['camera','42 fotografów sprawdzonych','Gotowe',''],['calendar-check','12 ma wolny termin','Gotowe',''],['list','Krótka lista: 5 najlepiej dopasowanych','Do przejrzenia','k']],'Odrzuciłem 30 osób bez wolnego terminu. Pokażę tylko tych, którzy mogą przyjechać.'],
+['scale','Agent ofert','Prosi o wyceny, porównuje je linia po linii i szkicuje odpowiedzi.','Agent ofert',[['send','Zapytania wysłane do 3 fotografów','Gotowe',''],['file-text','Oferty sprowadzone do jednej tabeli','Gotowe',''],['badge-percent','Studio Lumen: album i 2 h więcej, 400 zł taniej','Polecam',''],['check-circle','Zaliczka 30%: 1 950 zł','Zatwierdź','k']],'Nic nie płacę bez was. Zatwierdźcie, a zaliczka i umowa trafią do Vowr.'],
+['users','Agent gości','Wysyła zaproszenia i przypomnienia, zbiera RSVP i wybór menu.','Agent gości',[['mail','100 zaproszeń wysłanych ze strony','Gotowe',''],['check','86 potwierdzeń, 14 bez odpowiedzi','W toku','g'],['bell','Przypomnienie dla 14 osób w piątek','Zaplanowane','g'],['utensils','Menu: 9 wegetariańskich, 3 bez glutenu','Gotowe','']],'Świadkowa Kasia dostała listę osób, które jeszcze milczą.'],
+['wallet','Agent budżetu','Pilnuje zaliczek, terminów i wydatków względem planu.','Agent budżetu',[['pie-chart','Plan: 81 000 zł, zaangażowane 52 300 zł','Na plusie',''],['calendar-clock','Zaliczka za salę za 5 dni: 8 000 zł','Przypomnienie','k'],['users','Rodzice Oli: 40 000 zł na salę i catering','Ustalone',''],['receipt','Wszystkie paragony w jednym miejscu','Gotowe','']],'Za 5 dni mija termin zaliczki. Mam przypomnieć rodzicom Oli?']];
+let cur=0;
+const drawTabs=()=>{$('tabs').innerHTML=AG.map((a,i)=>`<button class="tab" role="tab" id="t${i}" aria-selected="${i===cur}" tabindex="${i===cur?0:-1}"><span class="ic"><i class="icon-${a[0]}"></i></span><span><b>${a[1]}</b><span>${a[2]}</span></span></button>`).join('');
+const a=AG[cur];$('panel').setAttribute('aria-labelledby','t'+cur);$('panel').innerHTML=`<span class="who"><i class="icon-${a[0]}"></i>${a[3]}</span><h3>${a[2]}</h3><div>${a[4].map(s=>`<div class="step"><i class="icon-${s[0]}"></i><span>${s[1]}</span><span class="st ${s[3]}">${s[2]}</span></div>`).join('')}</div><div class="say"><i class="icon-sparkles"></i><span>${a[5]}</span></div><p class="note" style="color:#6b6b6b">Przykładowy plan Oli i Kuby</p>`;
+document.querySelectorAll('.tab').forEach((t,i)=>{t.addEventListener('click',()=>{cur=i;drawTabs();$('t'+i).focus()});t.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();cur=(i+1)%AG.length;drawTabs();$('t'+cur).focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();cur=(i+AG.length-1)%AG.length;drawTabs();$('t'+cur).focus()}})})};
+drawTabs();
+const B=[['Rodzice Oli · sala i catering',40000,.8],['Rodzice Kuby · muzyka i alkohol',15000,.45],['Ola i Kuba · foto, suknia, dekoracje',26000,.3]];
+$('budget').innerHTML=`<h3 style="display:flex;gap:10px;align-items:center"><i class="icon-wallet" style="color:var(--teal)"></i>Wspólny budżet</h3>`+B.map(b=>`<div class="row"><div><span>${b[0]}</span><span>${b[1].toLocaleString('pl-PL')} zł</span></div><div class="bar"><span style="width:${b[2]*100}%"></span></div></div>`).join('');
+const now=new Date(),w=new Date(2027,7,14,15,0),ms=Math.max(0,w-now);
+$('cd').innerHTML=[[Math.floor(ms/864e5),'dni'],[Math.floor(ms/36e5)%24,'godz'],[Math.floor(ms/6e4)%60,'min']].map(x=>`<div><b>${String(x[0]).padStart(2,'0')}</b><span>${x[1]}</span></div>`).join('');
+const FQ=[['Czy strona ślubna naprawdę jest darmowa?','Tak. Strona z odliczaniem, RSVP i panelem gości kosztuje 0 zł i nie wymaga karty.'],['Czy AI może coś zarezerwować bez nas?','Nie. Agenci szukają, porównują i przygotowują, ale każda rezerwacja i płatność czeka na zgodę pary.'],['Ile kosztuje Vowr Planner?','399 zł jednorazowo za cały ślub. Odblokowuje czterech agentów, role dla rodziny i budżet.'],['Jak płacimy dostawcom?','Zaliczkę i umowę załatwiacie w Vowr. Dostawca płaci nam 5% prowizji od potwierdzonej rezerwacji, wy nie dopłacacie.'],['Gdzie działacie?','Startujemy w Warszawie i Krakowie z fotografami, muzyką i dekoracjami. Sale dołączają w drugim półroczu, potem cała Polska.'],['Czy rodzice mogą korzystać z planu?','Tak. Zapraszacie ich do planu, a oni widzą swoją część budżetu i swoją listę gości.']];
+$('faqs').innerHTML=FQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+$('signup').addEventListener('submit',e=>{e.preventDefault();const n=$('n1').value.trim();$('ok').textContent=`${n?esc(n)+', ':''}to wersja demo: dane nie zostały wysłane. Po podłączeniu formularza tu pojawi się link do waszej strony.`;$('ok').classList.add('on')});
+}
+</script>
+</body>
+</html>
